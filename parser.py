@@ -63,13 +63,13 @@ def preprocess(sentence):
 
 
 def np_chunk(tree):
-    """
-    Return a list of all noun phrase chunks in the sentence tree.
-    A noun phrase chunk is defined as any subtree of the sentence
-    whose label is "NP" that does not itself contain any other
-    noun phrases as subtrees.
-    """
-    raise NotImplementedError
+    chunks = []
+    for subtree in tree.subtrees():
+        if subtree.label() == "NP":
+            # Check if subtree contains no smaller NP subtrees
+            if not list(subtree.subtrees(lambda t: t != subtree and t.label() == "NP")):
+                chunks.append(subtree)
+    return chunks
 
 
 if __name__ == "__main__":
