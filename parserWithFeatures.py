@@ -47,4 +47,48 @@ def build_grammar(words):
             terminals[simple_tag] = set()
         terminals[simple_tag].add(word)
     
-    # Cria as linhas da gramática (ex
+    # Cria as linhas da gramática (ex: N -> 'gato' | 'cão')
+    grammar_lines = [BASE_GRAMMAR]
+    for tag, word_set in terminals.items():
+        words_str = " | ".join(f"'{w}'" for w in word_set)
+        grammar_lines.append(f"{tag} -> {words_str}")
+        
+    return "\n".join(grammar_lines)
+
+def main():
+    # 1. Obter entrada
+    if len(sys.argv) > 1:
+        sentence = " ".join(sys.argv[1:])
+    else:
+        sentence = input("Sentence: ").strip()
+
+    if not sentence:
+        return
+
+    # 2. Processar texto
+    words = nltk.word_tokenize(sentence)
+    
+    # 3. Construir gramática com terminais locais
+    full_grammar_text = build_grammar(words)
+    
+    # 4. Parsear
+    try:
+        grammar = CFG.fromstring(full_grammar_text)
+        parser = ChartParser(grammar)
+        trees = list(parser.parse(words))
+    except ValueError as e:
+        print(f"Erro na gramática: {e}")
+        return
+
+    # 5. Saída Simples (Texto)
+    if trees:
+        print(f"\nEncontradas {len(trees)} árvores de análise:\n")
+        for i, tree in enumerate(trees):
+            print(f"--- Árvore {i+1} ---")
+            tree.pretty_print() # Visualização ASCII no terminal
+            print("\n")
+    else:
+        print("Nenhuma estrutura gramatical encontrada para esta frase.")
+
+if __name__ == "__main__":
+    main()
