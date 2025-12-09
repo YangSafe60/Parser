@@ -56,13 +56,10 @@ def main():
 
 
 def preprocess(sentence):
-    """
-    Convert `sentence` to a list of its words.
-    Pre-process sentence by converting all characters to lowercase
-    and removing any word that does not contain at least one alphabetic
-    character.
-    """
-    raise NotImplementedError
+    sentence = sentence.lower()
+    words = nltk.word_tokenize(sentence)
+    words = [word for word in words if any(c.isalpha() for c in word)]
+    return words
 
 
 def np_chunk(tree):
