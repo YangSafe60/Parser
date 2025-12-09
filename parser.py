@@ -15,7 +15,14 @@ V -> "smiled" | "tell" | "were"
 """
 
 NONTERMINALS = """
-S -> N V
+S -> NP VP | S Conj S
+
+NP -> Det NP | Det Nom | Nom | NP Adv
+Nom -> Adj Nom | N | Nom PP | Nom Adv
+
+VP -> V | V NP | V NP PP | V PP | VP Adv | VP Conj VP
+
+PP -> P NP | PP Adv
 """
 
 grammar = nltk.CFG.fromstring(NONTERMINALS + TERMINALS)
